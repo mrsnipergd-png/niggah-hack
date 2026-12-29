@@ -1,0 +1,6 @@
+build/
+build-*/
+dist/
+.geode-sdk/
+.vscode/
+CMakeUserPresets.json
