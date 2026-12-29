@@ -1,5 +1,6 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <geode.custom-keybinds/include/Keybinds.hpp>
 
 using namespace geode::prelude;
 
@@ -137,7 +138,7 @@ class $modify(MrSniperMenuLayer, MenuLayer) {
     bool init() {
         if (!MenuLayer::init()) return false;
 
-        log::info("Adding MrSniper UI button to MenuLayer");
+        g_menuLayer = this;\n        log::info("Adding MrSniper UI button to MenuLayer");
         auto* label = CCLabelBMFont::create("MR UI", "bigFont.fnt");
         auto* button = CCMenuItemLabel::create(
             label, this, menu_selector(MrSniperMenuLayer::onOpenMrSniperUI)
@@ -152,3 +153,22 @@ class $modify(MrSniperMenuLayer, MenuLayer) {
         return true;
     }
 };
+
+$execute {
+    using namespace keybinds;
+    BindManager::get()->registerBindable({
+        "toggle-menu"_spr,
+        "Open / close MrSniper UI",
+        "F4",
+        { Keybind::create(KEY_F4, Modifier::None) },
+        "MrSniper UI"
+    });
+
+    new EventListener([](InvokeBindEvent* event) {
+        if (!event->isDown()) return ListenerResult::Propagate;
+        if (g_menuLayer && g_menuLayer->isRunning()) {
+            MrSniperPopup::create()->show();
+        }
+        return ListenerResult::Propagate;
+    }, InvokeBindFilter(nullptr, "toggle-menu"_spr));
+}
