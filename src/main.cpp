@@ -4,7 +4,7 @@
 using namespace geode::prelude;
 
 namespace {
-    class MrSniperPopup final : public Popup<> {
+    class MrSniperPopup final : public Popup {
     protected:
         bool m_showFPS = false;
         bool m_noclipIndicator = false;
