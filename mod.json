@@ -1,0 +1,10 @@
+{
+  "geode": "6.2.0",
+  "gd": { "win": "2.2091" },
+  "id": "mrsniper.mrsniperui",
+  "name": "MrSniper UI",
+  "version": "v1.0.0",
+  "developer": "MrSniper",
+  "description": "A customizable in-game utility menu for Geometry Dash.",
+  "repository": "https://github.com/mrsnipergd-png/niggah-hack"
+}
