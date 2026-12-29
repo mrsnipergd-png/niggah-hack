@@ -130,14 +130,15 @@ namespace {
 
 class $modify(MrSniperMenuLayer, MenuLayer) {
     void onOpenMrSniperUI(CCObject*) {
+        log::info("MrSniper UI button pressed");
         MrSniperPopup::create()->show();
     }
 
-    void onEnter() {
-        MenuLayer::onEnter();
+    bool init() {
+        if (!MenuLayer::init()) return false;
 
+        log::info("Adding MrSniper UI button to MenuLayer");
         auto* label = CCLabelBMFont::create("MR UI", "bigFont.fnt");
-        label->setScale(0.55f);
         auto* button = CCMenuItemLabel::create(
             label, this, menu_selector(MrSniperMenuLayer::onOpenMrSniperUI)
         );
@@ -145,7 +146,9 @@ class $modify(MrSniperMenuLayer, MenuLayer) {
         auto winSize = CCDirector::sharedDirector()->getWinSize();
         auto* menu = CCMenu::createWithItem(button);
         menu->setPosition({0.f, 0.f});
-        button->setPosition({winSize.width - 58.f, winSize.height - 42.f});
+        button->setPosition({winSize.width - 65.f, winSize.height - 35.f});
         this->addChild(menu, 10000);
+
+        return true;
     }
 };
