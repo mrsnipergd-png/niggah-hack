@@ -133,17 +133,19 @@ class $modify(MrSniperMenuLayer, MenuLayer) {
         MrSniperPopup::create()->show();
     }
 
-    bool init() {
-        if (!MenuLayer::init()) return false;
+    void onEnter() {
+        MenuLayer::onEnter();
 
-        auto* label = CCLabelBMFont::create("UI", "bigFont.fnt");
+        auto* label = CCLabelBMFont::create("MR UI", "bigFont.fnt");
         label->setScale(0.55f);
-        auto* button = CCMenuItemLabel::create(label, this, menu_selector(MrSniperMenuLayer::onOpenMrSniperUI));
+        auto* button = CCMenuItemLabel::create(
+            label, this, menu_selector(MrSniperMenuLayer::onOpenMrSniperUI)
+        );
 
+        auto winSize = CCDirector::sharedDirector()->getWinSize();
         auto* menu = CCMenu::createWithItem(button);
-        menu->setPosition({34.f, 32.f});
-        this->addChild(menu, 1000);
-
-        return true;
+        menu->setPosition({0.f, 0.f});
+        button->setPosition({winSize.width - 58.f, winSize.height - 42.f});
+        this->addChild(menu, 10000);
     }
 };
