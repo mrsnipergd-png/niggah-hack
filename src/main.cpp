@@ -66,7 +66,7 @@ namespace {
             return nullptr;
         }
 
-        bool setup() override {
+        bool setup() {
             this->setTitle("MrSniper UI");
 
             auto* subtitle = CCLabelBMFont::create("GEOMETRY DASH  /  CONTROL PANEL", "goldFont.fnt");
